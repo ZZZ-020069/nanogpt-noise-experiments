@@ -17,6 +17,7 @@
 | 文档 / 路径 | 说明 |
 |---|---|
 | [H100 操作手册](LM_HEAD_RUN.md) | 输入核对、`smoke`、`clean`、曲率拟合/留出、`grid` 与断点续训命令 |
+| [Clean 阶段接续指导](LM_HEAD_CONTINUE.md) | `G clean` 完成后的 `T clean`、`prepare-k`、`K smoke`、`K clean` 与 `report` 单作业接续步骤 |
 | [操作参考](LM_HEAD_REFERENCE.md) | SwanLab 指标字段、输出文件结构、扩样规则与耗时更新公式 |
 | [实现与验证记录](docs/experiments/lm-head-only/IMPLEMENTATION_VALIDATION.md) | 当前修复的 CPU、恢复与启动流程验收，另列历史验证 |
 | [一页审阅摘要](docs/experiments/lm-head-only/20261114-draft2/README.md) | 研究动机、基础对齐与必要改动摘要 |
