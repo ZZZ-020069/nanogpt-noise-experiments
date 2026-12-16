@@ -30,7 +30,7 @@ def compare(left,right):
                 pairs=6)
 
 
-def report(root):
+def report(root, *, write=True):
     root=Path(root)
     identity=read_json(root/'lm_head_run.json')
     if identity['scope']!='lm_head_only':
@@ -106,8 +106,9 @@ def report(root):
                 else 'formal completed candidates',metric='real_validation_ce',sources=sources,
                 nodes=nodes,totals=totals,rows=rows,
                 training_scores='Diagnostic best within the CE-driven candidate set; no separate search.')
-    write_json(root/'comparison.json',result)
-    if rows:
+    if write:
+        write_json(root/'comparison.json',result)
+    if rows and write:
         stream=io.StringIO(newline='')
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]))
         writer.writeheader();writer.writerows(rows)

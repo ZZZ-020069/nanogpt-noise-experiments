@@ -153,10 +153,8 @@ class Recovery(unittest.TestCase):
             stats=dict(B=torch.eye(shape.n_embd,dtype=torch.float64),
                        pbar=torch.ones(shape.vocab_size,dtype=torch.float64)/shape.vocab_size,
                        alpha=torch.tensor(1.,dtype=torch.float64))
-            save_checkpoint(statpath,dict(schema='lm-head-K-v1',design=VERSION,
-                input_id=ident['id'],initialization_hash=ident['initialization_tensor_hash'],
-                shape=ident['shape'],code=code_identity()['sha256'],
-                passed=True,test=True,statistics=stats))
+            from tests.lm_head_v2_helpers import synthetic_k
+            synthetic_k(statpath,ident,stats)
             for objective,optimizer in itertools.product(('G','T','K'),('sgd','adam','adamw','muon')):
                 with self.subTest(objective=objective,optimizer=optimizer):
                     cfg=configuration(objective,optimizer,10,0.)
@@ -201,7 +199,7 @@ class Workflow(unittest.TestCase):
         output=self.root/'curvature'
         with contextlib.redirect_stdout(io.StringIO()):
             result=measure(self.inputs,output,tokens=256,chunk_tokens=32,micro=2,test=True)
-        self.assertEqual(len(result['blocks']),10)
+        self.assertEqual(len(result['blocks']),20)
         self.assertEqual(result['taylor']['displacement'],0.)
         self.assertLess(result['taylor']['absolute_gradient_error'],1e-12)
         self.assertTrue(result['numeric_passed'])
@@ -254,7 +252,8 @@ class Workflow(unittest.TestCase):
         self.assertEqual(checked['purpose'],'trajectory_drift')
         self.assertTrue(checked['numeric_passed'])
         self.assertFalse((self.root/'drift-check'/'K-approved.pt').exists())
-        initial=sample_blocks(64,16,tiny=True)
+        from nanogpt_noise.lm_head.sampling import block_pool
+        initial=block_pool(64,16,5,'fit',test=True)
         for b in fitted['blocks']:
             expected=next(s for s in initial if s['pool']==b['pool']
                           and s['layout']==b['layout'] and s['index']==b['index'])

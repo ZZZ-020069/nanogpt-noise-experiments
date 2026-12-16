@@ -29,20 +29,8 @@ class FastPathEquivalence(unittest.TestCase):
             pbar=torch.ones(shape.vocab_size, dtype=torch.float64) / shape.vocab_size,
             alpha=torch.tensor(1.5, dtype=torch.float64),
         )
-        save_checkpoint(
-            self.statpath,
-            dict(
-                schema='lm-head-K-v1',
-                design=VERSION,
-                input_id=ident['id'],
-                initialization_hash=ident['initialization_tensor_hash'],
-                shape=ident['shape'],
-                code=code_identity()['sha256'],
-                passed=True,
-                test=True,
-                statistics=stats,
-            ),
-        )
+        from tests.lm_head_v2_helpers import synthetic_k
+        synthetic_k(self.statpath,ident,stats)
 
     def test_fast_chunk_matches_autograd_at_nonzero_displacement(self):
         shape = Shape(n_layer=2, n_head=2, n_embd=16, block_size=8, vocab_size=64)

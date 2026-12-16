@@ -23,7 +23,7 @@ class H100Launch(unittest.TestCase):
             stub.chmod(0o755)
             env={**os.environ,'PYTHON':stub.as_posix(),'INPUT_ROOT':'/formal inputs',
                  'LH_RUN_ROOT':'/new h100 output','GPUS':'','MICRO_BATCH':'','OBJECTIVE':'G',
-                 'K_STATISTICS':'','LH_PHASE':'','LH_CURVATURE_DIR':'/new curvature',
+                 'K_STATISTICS':'','LH_PHASE':'','LH_CONFIRM_V2':'1','LH_CURVATURE_DIR':'/new curvature',
                  'NANOGPT_SWANLAB':'0',**overrides}
             return subprocess.run([BASH,'scripts/run_lm_head_h100.sh',action],env=env,
                       cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,encoding='utf8')
@@ -194,27 +194,27 @@ class H100Launch(unittest.TestCase):
         self.assertNotIn('ARG=<--checkpoint>', failed.stdout)
 
         passed = self.invoke('prepare-k', LH_CURVATURE_DIR='', LH_CURVATURE_ROOT='/curv root',
-                             LH_CHECKPOINT='/stale.pt', OBJECTIVE='K', LH_TOKENS='65536')
+                             LH_CHECKPOINT='/stale.pt', OBJECTIVE='K', LH_TOKENS='131072')
         self.assertEqual(passed.returncode, 0, passed.stderr)
         self.assertEqual(passed.stdout.count('CALL'), 2)
         self.assertIn('ARG=<--mode>\nARG=<fit>', passed.stdout)
-        self.assertIn('ARG=</curv root/init-fit-65536-b5>', passed.stdout)
+        self.assertIn('ARG=</curv root/init-fit-131072-b10>', passed.stdout)
         self.assertIn('ARG=<--mode>\nARG=<check>', passed.stdout)
-        self.assertIn('ARG=<--fit-dir>\nARG=</curv root/init-fit-65536-b5>', passed.stdout)
-        self.assertIn('ARG=</curv root/init-check-65536-fit-b5>', passed.stdout)
+        self.assertIn('ARG=<--fit-dir>\nARG=</curv root/init-fit-131072-b10>', passed.stdout)
+        self.assertIn('ARG=</curv root/init-check-131072-fit-b10>', passed.stdout)
         self.assertNotIn('ARG=<--checkpoint>', passed.stdout)
 
     def test_prepare_k_expanded_fit_keeps_five_heldout_blocks(self):
-        result = self.invoke('prepare-k', LH_BLOCKS='10', LH_TOKENS='65536',
+        result = self.invoke('prepare-k', LH_BLOCKS='10', LH_TOKENS='131072',
                              LH_CURVATURE_DIR='', LH_CURVATURE_ROOT='/curv root')
         self.assertEqual(result.returncode, 0, result.stderr)
         fit, check = result.stdout.split('CALL\n')[1:]
         self.assertIn('ARG=<--blocks>\nARG=<10>', fit)
-        self.assertIn('ARG=</curv root/init-fit-65536-b10>', fit)
+        self.assertIn('ARG=</curv root/init-fit-131072-b10>', fit)
         self.assertIn('ARG=<--blocks>\nARG=<5>', check)
-        self.assertIn('ARG=<--fit-dir>\nARG=</curv root/init-fit-65536-b10>', check)
-        self.assertIn('ARG=</curv root/init-check-65536-fit-b10>', check)
-        for blocks in ('2', '6', 'bad'):
+        self.assertIn('ARG=<--fit-dir>\nARG=</curv root/init-fit-131072-b10>', check)
+        self.assertIn('ARG=</curv root/init-check-131072-fit-b10>', check)
+        for blocks in ('2', '5', '6', 'bad'):
             result = self.invoke('prepare-k', LH_BLOCKS=blocks)
             self.assertEqual(result.returncode, 2)
             self.assertNotIn('CALL', result.stdout)

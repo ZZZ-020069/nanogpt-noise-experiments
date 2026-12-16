@@ -19,7 +19,11 @@ def compatible(stats, g):
     # The common-logit translation is an exact left null direction as well.
     translation = float(torch.linalg.vector_norm(g.sum(0))) / (
         denominator*len(g)**.5) if denominator else 0.
+    ones=torch.ones(stats['B'].shape[0],dtype=torch.float64,device=null.device)
+    ones/=torch.linalg.vector_norm(ones)
     return dict(numerical_nullity=null.shape[1], threshold=cutoff,
+                null_all_ones_alignment=(null.T@ones).abs().tolist(),
+                B_all_ones_relative_residual=float(torch.linalg.vector_norm(stats['B'].double()@ones))/max(float(torch.linalg.vector_norm(stats['B'])),1e-300),
                 B_minimum=float(values[0]), B_maximum=float(values[-1]),
                 gradient_null_fraction=residual, translation_fraction=translation,
                 passed=residual <= 1e-8 and translation <= 1e-8,

@@ -15,7 +15,8 @@ Final H100 micro=16: use scripts/run_lm_head_h100.sh. G/T/K share one locked mic
 K requires K_STATISTICS=/path/to/K-approved.pt.
 resume requires LH_PHASE=clean|grid. plan uses LH_PHASE=clean by default.
 Curvature: LH_CURVATURE_DIR; check also LH_FIT_DIR.
-Optional: LH_CHECKPOINT, LH_TOKENS=32768, LH_BLOCKS=5, LH_CHUNK_TOKENS=64.
+LH-K-ACCEPT-v2: LH_TOKENS=131072, fit blocks=10/check blocks=5, LH_CHUNK_TOKENS=64.
+Check requires LH_CONFIRM_V2=1 on H100; RTX requires LH_PILOT_LEGACY_INPUT=1 and never opens confirm-v2.
 Each action runs only the explicitly selected stage. No automatic stage chaining.
 EOF
   exit 0
@@ -58,7 +59,10 @@ case "$action" in
       : "${LH_FIT_DIR:?Set LH_FIT_DIR to the frozen fit directory}"
       more+=(--fit-dir "$LH_FIT_DIR")
     fi
-    default_blocks=5
+    default_blocks=10
+    if [[ "$action" == curvature-check ]]; then default_blocks=5; fi
+    if [[ "${LH_PILOT_LEGACY_INPUT:-0}" == 1 ]]; then more+=(--pilot-legacy-input); fi
+    if [[ "${LH_CONFIRM_V2:-0}" == 1 ]]; then more+=(--confirm-v2); fi
     if [[ -n "${LH_CHECKPOINT:-}" ]]; then
       more+=(--checkpoint "$LH_CHECKPOINT")
       default_blocks=2
@@ -66,7 +70,7 @@ case "$action" in
     export CUDA_VISIBLE_DEVICES="${GPUS%%,*}"
     exec "$PYTHON" -m nanogpt_noise.lm_head curvature --input-root "$INPUT_ROOT" \
       --output "$LH_CURVATURE_DIR" --mode "${action#curvature-}" \
-      --tokens "${LH_TOKENS:-32768}" --blocks "${LH_BLOCKS:-$default_blocks}" \
+      --tokens "${LH_TOKENS:-131072}" --blocks "${LH_BLOCKS:-$default_blocks}" \
       --chunk-tokens "${LH_CHUNK_TOKENS:-64}" --micro-batch "$MICRO_BATCH" "${more[@]}" ;;
   *) printf 'Unknown action: %s\n' "$action" >&2; exit 2 ;;
 esac

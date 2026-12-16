@@ -12,8 +12,8 @@ if [[ "$action" == help ]]; then
 H100 LM Head-only: final user-selected micro=16, accumulation=32, global batch=512x1024.
 Usage: bash scripts/run_lm_head_h100.sh ACTION
 Actions: check plan prepare-k smoke smoke-all formal clean clean-all formal-all grid resume pause status report curvature-fit curvature-check
-prepare-k = freeze a passing initial fit (including block CV review), then run held-out check.
-LH_BLOCKS=5|10 controls fit only; initial held-out always uses 5 blocks per layout.
+prepare-k = LH-K-ACCEPT-v2 fixed 131072 tokens, 10 fit/5 confirmation blocks per layout.
+Requires LH_CONFIRM_V2=1 for the first frozen H100 confirmation. CV/RSE are diagnostics.
 Failed fits stop before held-out. Passing check can auto-fill K_STATISTICS in LH_ENV_FILE.
 formal = clean (four optimizers, eight LR candidates each, 3815 steps each).
 clean-all (or formal-all) = sequentially run G -> T -> K clean without manual chaining, then generate report.
@@ -128,10 +128,14 @@ case "$action" in
   prepare-k)
     unset LH_CHECKPOINT
     export OBJECTIVE=G
-    tokens="${LH_TOKENS:-32768}"
-    blocks="${LH_BLOCKS:-5}"
-    if [[ "$blocks" != 5 && "$blocks" != 10 ]]; then
-      printf 'prepare-k requires LH_BLOCKS=5 or 10 for the fit; held-out uses 5.\n' >&2
+    tokens="${LH_TOKENS:-131072}"
+    blocks="${LH_BLOCKS:-10}"
+    if [[ "$blocks" != 10 || "$tokens" != 131072 ]]; then
+      printf 'LH-K-ACCEPT-v2 requires LH_TOKENS=131072 and LH_BLOCKS=10; confirmation uses 5.\n' >&2
+      exit 2
+    fi
+    if [[ "${LH_PILOT_LEGACY_INPUT:-0}" != 1 && "${LH_CONFIRM_V2:-0}" != 1 ]]; then
+      printf 'Set LH_CONFIRM_V2=1 only for frozen H100 confirmation; RTX uses LH_PILOT_LEGACY_INPUT=1.\n' >&2
       exit 2
     fi
     curv_root="${LH_CURVATURE_ROOT:-${LH_RUN_ROOT:-/data/260010171/results/lm-head-m16}-curvature}"

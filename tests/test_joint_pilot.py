@@ -42,7 +42,7 @@ class PlanTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / 'unused'
             result = subprocess.run([sys.executable, str(MODULE), '--data', 'missing',
-                                     '--artifacts', 'missing', '--output', str(output), '--dry-run'],
+                                     '--artifacts', 'missing', '--output', str(output), '--gpus', '0,1', '--dry-run'],
                                     capture_output=True, text=True, check=True)
             plan = json.loads(result.stdout)
             self.assertEqual(plan['total_tokens'], 7210008576)

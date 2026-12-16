@@ -52,7 +52,7 @@ class HeadShell(unittest.TestCase):
     def test_curvature_reference_blocks_and_fit_source(self):
         initial=self.invoke('curvature-fit')
         self.assertEqual(initial.returncode,0,initial.stderr)
-        self.assertIn('ARG=<--blocks>\nARG=<5>',initial.stdout)
+        self.assertIn('ARG=<--blocks>\nARG=<10>',initial.stdout)
         later=self.invoke('curvature-check',LH_CHECKPOINT='/head.pt',LH_FIT_DIR='/fit')
         self.assertEqual(later.returncode,0,later.stderr)
         self.assertIn('ARG=<--blocks>\nARG=<2>',later.stdout)

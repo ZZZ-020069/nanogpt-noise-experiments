@@ -11,6 +11,7 @@ from .measure import measure, load_statistics, sync_k_statistics_env
 from ..model import Shape
 from .protocol import Budget, DEFAULT_MICRO, require_micro
 from .analyze import report as comparison_report
+from .acceptance import TOKENS
 
 
 def main(argv=None):
@@ -42,12 +43,32 @@ def main(argv=None):
     p.add_argument('--mode',choices=('fit','check'),default='fit')
     p.add_argument('--fit-dir')
     p.add_argument('--checkpoint')
-    p.add_argument('--tokens',type=int,default=32768)
+    p.add_argument('--tokens',type=int,default=TOKENS)
     p.add_argument('--blocks',type=int)
     p.add_argument('--chunk-tokens',type=int,default=64)
     p.add_argument('--micro-batch',type=int,default=DEFAULT_MICRO)
     p.add_argument('--test',action='store_true')
+    p.add_argument('--pilot-legacy-input',action='store_true',help='RTX diagnostic only; old development pools; never produces formal K')
+    p.add_argument('--pilot-registered-input',action='store_true',
+                   help='Diagnostic only with verified v1.8 inputs and old development pools')
+    p.add_argument('--confirm-v2',action='store_true',help='H100 only: open the frozen new confirmation pool')
+    p=sub.add_parser('compare-runs')
+    p.add_argument('--g-root',required=True)
+    p.add_argument('--tk-root',required=True)
+    p.add_argument('--output',required=True)
+    p.add_argument('--g-code-root')
+    p.add_argument('--tk-code-root')
+    p.add_argument('--g-environment')
+    p.add_argument('--tk-environment')
+    p.add_argument('--test',action='store_true')
     args=parser.parse_args(argv)
+    if args.command=='compare-runs':
+        from .comparison import compare_runs
+        result=compare_runs(args.g_root,args.tk_root,args.output,g_code_root=args.g_code_root,
+                            tk_code_root=args.tk_code_root,g_environment=args.g_environment,
+                            tk_environment=args.tk_environment,test=args.test)
+        print(json.dumps(dict(rows=len(result['rows']),output=args.output),indent=2))
+        return 0
     if hasattr(args,'micro_batch'):
         require_micro(args.micro_batch,args.test)
     if args.command=='run' and args.dry_run:
@@ -75,8 +96,10 @@ def main(argv=None):
     if args.command=='curvature':
         report=measure(args.input_root,args.output,args.mode,tokens=args.tokens,count=args.blocks,
                        fit_dir=args.fit_dir,checkpoint=args.checkpoint,
-                       chunk_tokens=args.chunk_tokens,micro=args.micro_batch,test=args.test)
-        if args.mode=='check' and not args.test:
+                       chunk_tokens=args.chunk_tokens,micro=args.micro_batch,test=args.test,
+                       pilot_legacy_input=args.pilot_legacy_input,
+                       pilot_registered_input=args.pilot_registered_input,confirm_v2=args.confirm_v2)
+        if args.mode=='check' and not args.test and not (args.pilot_legacy_input or args.pilot_registered_input):
             sync_k_statistics_env(
                 os.environ.get('LH_ENV_FILE'),
                 Path(args.output)/'K-approved.pt',
@@ -116,4 +139,13 @@ def main(argv=None):
 
 
 if __name__=='__main__':
-    raise SystemExit(main())
+    from .acceptance import CacheIncomplete
+    try:
+        code=main()
+    except (CacheIncomplete, OSError, RuntimeError) as exc:
+        print('Infrastructure failure; preserve evidence and resume the same identity: '+str(exc),file=__import__('sys').stderr)
+        code=75
+    except (ValueError, KeyError, TypeError) as exc:
+        print('Configuration/input rejected: '+str(exc),file=__import__('sys').stderr)
+        code=2
+    raise SystemExit(code)

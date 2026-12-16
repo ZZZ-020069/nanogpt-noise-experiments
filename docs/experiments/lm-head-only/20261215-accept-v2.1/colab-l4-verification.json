@@ -1,0 +1,169 @@
+{
+  "archive": "colab_l4_prepare_k_results_20261216.zip",
+  "sha256": "ae903d1bd0c6b1105e194a87354ea65b3415f4765fd5168f93b92509ed0e265a",
+  "execution_code": {
+    "sha256": "cdf5e2d377e7b29421233404e4807d61bcf350b2122c0f2274ccc0bf4e28414e",
+    "files": {
+      "nanogpt_noise/__init__.py": "ede0cafbec03bdb34484b793b02294729b26139bd960f19f077659a1ac618b23",
+      "nanogpt_noise/analyze.py": "2fd34bb1790191822ccc78960b472faaafccb9a4ce1a33294ba029e1fd556652",
+      "nanogpt_noise/artifacts.py": "d42431b6b639590063fd9013ecf73e5073092e845d23bde02a30313a9d1678e5",
+      "nanogpt_noise/data.py": "03eecc9fee9bc99a35bc30cb2cf971bd090239ff258689bb84af22e9ecff5344",
+      "nanogpt_noise/input_bundle.py": "7a648e0c040ac445fb4e051d02bbcaaba74f248a9f2daa0a678fff8211fe005d",
+      "nanogpt_noise/jobs.py": "9a06284ee2acedb0731e035ea259d0b50a4e84b39104fa7d66c3755c2ff2ffba",
+      "nanogpt_noise/model.py": "fe44f850ade595f3ddad855d95eea1d1cbf538f47d9c1307bac9d27efd82d697",
+      "nanogpt_noise/node.py": "4600cbfa8edec285b5e149473a1de9889bc7142a321421d3bcd00f300cb908fe",
+      "nanogpt_noise/noise.py": "954c3c8430e272736bc2dfa22294fe4b8168d13133d67733fb06e1bfa1e63150",
+      "nanogpt_noise/optim.py": "bc5ff0409a6c838cacb9551a2c227521f961a53e80ace887dfe571b4af158318",
+      "nanogpt_noise/pool.py": "5f46ecd1a7bf1bc99a2d501cdbb7cb64e64280d6dad968557c4a1ee43a14d330",
+      "nanogpt_noise/preflight.py": "e3f7197fb7155754e95439178e2c9936eb55019a6cf27d6014673dc5dbf4aaa1",
+      "nanogpt_noise/prepare.py": "ec829769373fd6b03e59a0afbcc78560d4c0eb98441d63237b88b2e8e5b86b98",
+      "nanogpt_noise/progress.py": "e6f2000f096185c5367d2a62cff54948be1a3a072b507a2fef68228d83adece7",
+      "nanogpt_noise/protocol.py": "6893f02ac7eaa2718bc03c4a4b4194f90455480a97f17d264cc449b37f430c9d",
+      "nanogpt_noise/scope.py": "22bf784730fba45bd5ff1dca8992486aef15ba41bb457f599f04bd2497b180e4",
+      "nanogpt_noise/search.py": "4bfde7fa721edc1a95e4a4822cd8e6b4fd5b2695bf1423f262500d17c6b5ae5b",
+      "nanogpt_noise/smoke.py": "1fd206a0b0a3ca5a2947781f78be0bd6fa1fa0005f3882fa52d05cca4a314da3",
+      "nanogpt_noise/storage.py": "cf904060119f7184e5d3a31d10bca416aab6bbe738663b34b5f0fa078c4956c2",
+      "nanogpt_noise/telemetry.py": "d40acb33d1a418ff8c0619f454f48a99dc724db7ae10e1454225dce63df290a4",
+      "nanogpt_noise/train.py": "45e2a95855a6ee571d8530cc97b6e910c84f8f40280701d00e5efa74434439ee",
+      "docs/nanogpt_experiment_design.md": "37b7f25a71e7c230bb5c95b8b48fcfdebff69e54eb4bcd957549a5e5f2213cf7",
+      "nanogpt_noise/lm_head/__init__.py": "8302238bf9f0bdcd19d7c1835c81124b44710e61832451cd73645b7e4d386313",
+      "nanogpt_noise/lm_head/__main__.py": "51f3a4078d4fee9f7a15d61110ab4cef44e4dda72f9878ecbd7c7aaa1801eee3",
+      "nanogpt_noise/lm_head/acceptance.py": "54e0bc60f04c869ecae3d10bbcf09369d74f568d3dfaae8823e66112fda9ee66",
+      "nanogpt_noise/lm_head/analyze.py": "b9f13c6b1058a668fa2da96cd9d9b34711409c164d99cf60eb5354f00f592075",
+      "nanogpt_noise/lm_head/colab_prepare_k.py": "88455848f09ad5b2017a157b4bee7695af0622f8660310ea6caf2f31c47a8ae7",
+      "nanogpt_noise/lm_head/comparison.py": "a7a5c9e9aa00186c13f8a749fd4754bfb835a7e34b4feb65b5616003ed8cbc66",
+      "nanogpt_noise/lm_head/curvature.py": "33ea0301b75b6e1e0794105b57b1bff34a601714379387dad7fd923ad9c6d83f",
+      "nanogpt_noise/lm_head/diagnostics.py": "dc79d9e446c40edd1d9507187401b101732ea950e89d0cf8f3b7e64b902abb33",
+      "nanogpt_noise/lm_head/kernels.py": "ad71c7781aa5f05e1b9abe4ee0a0208bea78435255f5343469717e465e4c0431",
+      "nanogpt_noise/lm_head/measure.py": "68e36ba6849408a9c753ce0423f07b77b125d95b709f29fed3b121961781099e",
+      "nanogpt_noise/lm_head/model.py": "806b386e43d0eb78e5a2dab48548e9cc628ebc5f539731e4ecb92cca4402e7bf",
+      "nanogpt_noise/lm_head/preflight.py": "3b2286bd230c8f5895f2a9b7572b1c3ec6a0fae82530a037726ee58f8b57c51c",
+      "nanogpt_noise/lm_head/protocol.py": "3571dab6f15d7ce4e51dcdf5188ed977059c536cac03636a9ed87b2e8ee4519a",
+      "nanogpt_noise/lm_head/runner.py": "e8dcea12bbd917d502182719c978bbc3a30c9f86508da442ad101c8e371a8aab",
+      "nanogpt_noise/lm_head/sampling.py": "38d9a6645f12054bb3e9233fc07d7402302cf3a76081c1902cf784c24695292f",
+      "nanogpt_noise/lm_head/telemetry.py": "9743e500b633164ef19c30b5584d987f2b861c113a48d9b5faf2d6d7087eeb48",
+      "nanogpt_noise/lm_head/train.py": "aca91db3367892fbc2f894f3a057013b599c193b2ed7407df487e0bd4f347877"
+    }
+  },
+  "input_id": "4aa32f29fb3ebeceee05de33e4ecabe4ff65868c4ca280a438be4e7fbd63423d",
+  "flags": {
+    "diagnostic_only": true,
+    "input_validation_bypassed": false,
+    "confirm_v2_opened": false,
+    "formal_loader_rejected_pilot": true
+  },
+  "stages": {
+    "fit": {
+      "status": "passed",
+      "wall_seconds": 5816.798450255001,
+      "peak_allocated_bytes": 6725851648,
+      "peak_reserved_bytes": 7184842752,
+      "B_raw": 0.07049990755994019,
+      "B_half": 0.035249953779970096,
+      "blocks": {
+        "0": {
+          "passed_count": 10,
+          "count": 10,
+          "required": 8
+        },
+        "1": {
+          "passed_count": 10,
+          "count": 10,
+          "required": 8
+        }
+      },
+      "rse": {
+        "0": 0.188130718371818,
+        "1": 0.2914961091505596
+      },
+      "k_approval": {
+        "passed": true,
+        "protocol": "LH-K-ACCEPT-v2.1",
+        "numeric_passed": true,
+        "geometry_passed": true,
+        "trace_passed": true,
+        "compatibility_passed": true,
+        "fixed_gradient_checks_passed": true,
+        "curvature_stability_passed": true,
+        "failed_checks": []
+      },
+      "selected_seeds": {
+        "window": 2026111401,
+        "blocks": 2026111411
+      }
+    },
+    "pilot-check": {
+      "status": "passed",
+      "wall_seconds": 954.3022744249993,
+      "peak_allocated_bytes": 5384329728,
+      "peak_reserved_bytes": 5842665472,
+      "B_raw": 0.08715659334164182,
+      "B_half": 0.04357829667082091,
+      "blocks": {
+        "0": {
+          "passed_count": 5,
+          "count": 5,
+          "required": 4
+        },
+        "1": {
+          "passed_count": 4,
+          "count": 5,
+          "required": 4
+        }
+      },
+      "rse": {
+        "0": 0.3173948240553657,
+        "1": 0.1990397028161207
+      },
+      "k_approval": {
+        "passed": true,
+        "protocol": "LH-K-ACCEPT-v2.1",
+        "numeric_passed": true,
+        "geometry_passed": true,
+        "trace_passed": true,
+        "compatibility_passed": true,
+        "fixed_gradient_checks_passed": true,
+        "curvature_stability_passed": true,
+        "failed_checks": []
+      },
+      "selected_seeds": {
+        "window": 2026111402,
+        "blocks": 2026111412
+      }
+    },
+    "k-smoke": {
+      "status": "passed",
+      "wall_seconds": 110.85073745800037,
+      "peak_allocated_bytes": 16762555392,
+      "peak_reserved_bytes": 21355298816,
+      "validation_ce_initial": 10.923269958496094,
+      "validation_ce_final": 10.912120666503906
+    }
+  },
+  "protected_files": {
+    "nanogpt_noise/data.py": "03eecc9fee9bc99a35bc30cb2cf971bd090239ff258689bb84af22e9ecff5344",
+    "nanogpt_noise/model.py": "fe44f850ade595f3ddad855d95eea1d1cbf538f47d9c1307bac9d27efd82d697",
+    "nanogpt_noise/noise.py": "954c3c8430e272736bc2dfa22294fe4b8168d13133d67733fb06e1bfa1e63150",
+    "nanogpt_noise/optim.py": "bc5ff0409a6c838cacb9551a2c227521f961a53e80ace887dfe571b4af158318",
+    "nanogpt_noise/protocol.py": "6893f02ac7eaa2718bc03c4a4b4194f90455480a97f17d264cc449b37f430c9d",
+    "nanogpt_noise/search.py": "4bfde7fa721edc1a95e4a4822cd8e6b4fd5b2695bf1423f262500d17c6b5ae5b",
+    "nanogpt_noise/storage.py": "cf904060119f7184e5d3a31d10bca416aab6bbe738663b34b5f0fa078c4956c2",
+    "nanogpt_noise/artifacts.py": "d42431b6b639590063fd9013ecf73e5073092e845d23bde02a30313a9d1678e5",
+    "nanogpt_noise/input_bundle.py": "7a648e0c040ac445fb4e051d02bbcaaba74f248a9f2daa0a678fff8211fe005d",
+    "nanogpt_noise/lm_head/model.py": "806b386e43d0eb78e5a2dab48548e9cc628ebc5f539731e4ecb92cca4402e7bf",
+    "nanogpt_noise/lm_head/train.py": "aca91db3367892fbc2f894f3a057013b599c193b2ed7407df487e0bd4f347877",
+    "nanogpt_noise/lm_head/kernels.py": "ad71c7781aa5f05e1b9abe4ee0a0208bea78435255f5343469717e465e4c0431",
+    "nanogpt_noise/lm_head/runner.py": "e8dcea12bbd917d502182719c978bbc3a30c9f86508da442ad101c8e371a8aab",
+    "nanogpt_noise/lm_head/protocol.py": "3571dab6f15d7ce4e51dcdf5188ed977059c536cac03636a9ed87b2e8ee4519a",
+    "nanogpt_noise/lm_head/telemetry.py": "9743e500b633164ef19c30b5584d987f2b861c113a48d9b5faf2d6d7087eeb48"
+  },
+  "scope": "Colab L4 old-pool pilot. Archived JSON and manifests checked. Omitted tensor payloads and H100 input bytes were not independently rehashed.",
+  "environment": {
+    "gpu": "NVIDIA L4",
+    "gpu_memory": 23659151360,
+    "driver": "580.82.07",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "triton": "3.8.0"
+  }
+}

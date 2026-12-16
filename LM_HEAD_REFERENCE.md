@@ -1,3 +1,7 @@
+> **历史说明，非 v2 执行入口。** LH-K-ACCEPT-v2 已采用固定曲率预算、旧 G 只读复用及新 T/K 目录；当前命令见 [v2 操作手册](LM_HEAD_ACCEPT_V2_RUN.md)。下文旧扩样门槛与 G/T/K 全跑流程不适用于 v2。
+
+> LH-K-ACCEPT-v2.1 的 H100 运行与恢复命令以[冻结版操作手册](LM_HEAD_ACCEPT_V2_RUN.md)为准。
+
 # LM Head 操作参考
 
 首次运行请按[操作手册](LM_HEAD_RUN.md)逐步执行。本页补充查询信息；每个命令块均已包含目录切换和环境加载，可整块复制。先按相应说明确认采样规模和 checkpoint 路径。
