@@ -155,7 +155,7 @@
     "nanogpt_noise/lm_head/sampling.py": "38d9a6645f12054bb3e9233fc07d7402302cf3a76081c1902cf784c24695292f",
     "nanogpt_noise/lm_head/telemetry.py": "9743e500b633164ef19c30b5584d987f2b861c113a48d9b5faf2d6d7087eeb48",
     "nanogpt_noise/lm_head/train.py": "aca91db3367892fbc2f894f3a057013b599c193b2ed7407df487e0bd4f347877",
-    "LM_HEAD_ACCEPT_V2_RUN.md": "d364ac8104c95595cdb2bde1f7fdb5d4446452c33c7b2c4cbb75b54f867ab490",
+    "LM_HEAD_ACCEPT_V2_RUN.md": "7b248ce0c48c20a047b428609bb607db53e04584849365cc1376bf7976eac65c",
     "README.md": "eacd2d1cdc622ad3c9256978d41f7a98b0042400a61962b814f302b4a276e35c",
     "scripts/run_lm_head_h100_frozen.sh": "65fb1c0b494eff7ac40a8bf6f6d78f0c5f4b29f5c36b0b3a1304be2cc4722c0f",
     "scripts/lm_head_accept_v2.env.example": "6d5c9d2f19af9afab684abdeb96f3614f89c54a7680da2c7efd79bdde2fd322a",

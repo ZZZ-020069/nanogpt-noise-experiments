@@ -6,10 +6,10 @@
 
 ## 1. 运行前检查
 
-进入当前分支最新提交的仓库根目录，确认以下条件：
+不要直接在旧 `G` 时代的 `58c7511` 代码目录运行（该目录不含 `v2.1` 冻结脚本）。请使用第 2 节命令克隆/更新到全新代码目录后执行，并确认以下条件：
 
 - 4 张 H100 空闲，且同目录无并发作业在运行；
-- 环境中的 `python` 已安装项目依赖（含 PyTorch、Triton、SwanLab）；
+- 环境中的 `python` 已安装项目依赖（含 PyTorch、Triton、SwanLab）；第 2 节命令已附带常见环境 `/data/260010171/envs/nanogpt-py311/bin` 的自动兼容检测；
 - 正式输入包已登记在 `/data/260010171/inputs-v1.8`；
 - 已完成旧 `G clean` 结果位于 `/data/260010171/results/lm-head-m16-20261125`（全程只读，不会被修改）；
 - 平台任务环境已注入 `SWANLAB_API_KEY`；
@@ -17,12 +17,46 @@
 
 ---
 
-## 2. 启动与断点恢复（同一条命令）
+## 2. 启动与断点恢复
 
-首次启动与中断后续跑均使用同一条命令（**须等前一次作业完全退出并释放 GPU 后再提交**）：
+> **重要**：开始或续跑前，必须确认前一次作业已完全退出并释放 GPU，严禁对同一目录并发提交。
+
+### 首次启动（一键拉取最新代码 + 环境校验 + 运行）
+
+以下命令会在独立目录 `/data/260010171/nanogpt-lm-head-v21` 拉取 `design/lm-head-only-20261114` 最新提交（不动旧代码目录与旧 `G` 结果目录），完成依赖检查后直接启动：
 
 ```bash
 set -euo pipefail
+
+CODE_DIR=/data/260010171/nanogpt-lm-head-v21
+if [ ! -d "$CODE_DIR/.git" ]; then
+  git clone -b design/lm-head-only-20261114 \
+    https://github.com/ZZZ-020069/nanogpt-noise-experiments.git \
+    "$CODE_DIR"
+fi
+cd "$CODE_DIR"
+git fetch origin design/lm-head-only-20261114
+git checkout design/lm-head-only-20261114
+git pull --ff-only origin design/lm-head-only-20261114
+
+if [ -d /data/260010171/envs/nanogpt-py311/bin ] && ! python -c "import torch, triton, swanlab" >/dev/null 2>&1; then
+  export PATH="/data/260010171/envs/nanogpt-py311/bin:$PATH"
+fi
+python -c "import torch, triton, swanlab; print('deps OK:', torch.__version__, triton.__version__)"
+
+bash scripts/run_lm_head_h100_frozen.sh 2>&1 | tee -a /data/260010171/lh-k-accept-v21-20261216.log
+```
+
+### 中断 / 超时后续跑（保持同一提交）
+
+若作业因平台墙钟超时或抢占中断，代码已在 `$CODE_DIR` 就绪，后续可直接进入同一目录执行同一入口继续（已完成阶段和候选会自动跳过）：
+
+```bash
+set -euo pipefail
+cd /data/260010171/nanogpt-lm-head-v21
+if [ -d /data/260010171/envs/nanogpt-py311/bin ] && ! python -c "import torch, triton, swanlab" >/dev/null 2>&1; then
+  export PATH="/data/260010171/envs/nanogpt-py311/bin:$PATH"
+fi
 bash scripts/run_lm_head_h100_frozen.sh 2>&1 | tee -a /data/260010171/lh-k-accept-v21-20261216.log
 ```
 
@@ -76,6 +110,10 @@ bash scripts/run_lm_head_h100_frozen.sh 2>&1 | tee -a /data/260010171/lh-k-accep
 
 ```bash
 set -euo pipefail
+cd /data/260010171/nanogpt-lm-head-v21
+if [ -d /data/260010171/envs/nanogpt-py311/bin ] && ! python -c "import torch, triton, swanlab" >/dev/null 2>&1; then
+  export PATH="/data/260010171/envs/nanogpt-py311/bin:$PATH"
+fi
 source scripts/lm_head_accept_v2.env.example
 bash scripts/run_lm_head_v2.sh status   # 只读查看当前 T/K 进度
 # bash scripts/run_lm_head_v2.sh pause  # 写入暂停标志，待安全检查点后退出（退出码 75）
